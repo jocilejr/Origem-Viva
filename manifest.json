@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Typebot WhatsApp Link",
+  "description": "Barra lateral avançada para gerar automaticamente links Typebot com o número do contato WhatsApp + IA Interativa.",
+  "version": "1.2.0",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*", "https://api.openai.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": [
+        "src/content/content.js",
+        "src/content/features.js",
+        "src/content/iainteractive.js"
+      ],
+      "css": [
+        "src/content/content.css",
+        "src/content/features.css",
+        "src/content/iainteractive.css"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
